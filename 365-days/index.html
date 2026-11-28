@@ -2861,9 +2861,13 @@ body.is-night .farewell .fw-hero::after { content: ""; position: absolute; inset
   /* ===== v610: splash — calm fade only (no bobbing, no scaling, no jump) ===== */
   @keyframes splashFadeIn { from { opacity: 0; } to { opacity: 1; } }
   .splash { transition: opacity 0.45s ease, visibility 0s; }
-  .splash .logo-wrap { animation: none; }
   .splash .top { animation: splashFadeIn 0.6s ease both; transform: none; }
-  .splash .top * { animation: none; }
+  /* لوگو: ورود نرم با بزرگ‌نمایی بسیار کم؛ تصویر فقط وقتی کاملاً دیکود شد نشان داده می‌شود (بدون پرش) */
+  @keyframes splashLogoIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+  .splash .logo-wrap { animation: splashLogoIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both; will-change: transform, opacity; }
+  .splash .logo-circle img { opacity: 0; transition: opacity 0.5s ease; }
+  .splash .logo-circle img.is-ready { opacity: 1; }
+  .splash .brand { animation: splashFadeIn 0.6s ease 0.3s both; }
   body.is-open .splash,
   body.is-night.is-open .splash { transform: none; opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s linear 0.45s; }
 </style>
@@ -7775,6 +7779,15 @@ body.is-night .farewell .fw-hero::after { content: ""; position: absolute; inset
       listReady = true; tryEnter();
     }, 0); }); });
   }, 50);
+
+  /* لوگو: تا وقتی تصویر دیکود نشده، نمایش داده نمی‌شود؛ بعد با محو ملایم ظاهر می‌شود */
+  (function () {
+    var im = document.querySelector('.logo-circle img');
+    if (!im) return;
+    var show = function () { im.classList.add('is-ready'); };
+    setTimeout(show, 700);
+    if (im.decode) { im.decode().then(show, show); } else if (im.complete) { show(); } else { im.addEventListener('load', show); }
+  })();
 
   /* ۳٫۵ ثانیه از لحظه‌ی دیده شدن صفحه‌ی آغاز حساب می‌شود، نه از پایان بارگذاری */
   function arm(fcp) { setTimeout(function () { timeUp = true; timeUpAt = Date.now(); tryEnter(); setTimeout(tryEnter, 520); }, Math.max(600, SPLASH - (performance.now() - fcp))); }

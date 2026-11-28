@@ -1,0 +1,17 @@
+{
+  "name": "۳۶۵ روز با پیامبر ﷺ",
+  "short_name": "۳۶۵ روز",
+  "description": "هر روز یک داستان کوتاه و الهام‌بخش از سیره و اخلاق پیامبر ﷺ",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F3E8",
+  "theme_color": "#0A1128",
+  "icons": [
+    { "src": "assets/app-icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/app-icon-1024.png", "sizes": "1024x1024", "type": "image/png" }
+  ]
+}

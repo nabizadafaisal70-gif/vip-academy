@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#F7F3E8">
+<meta name="theme-color" content="#F6F5EF">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/app-icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7868,8 +7868,15 @@ body.is-night .farewell .fw-hero::after { content: ""; position: absolute; inset
   var meta = document.querySelector('meta[name="theme-color"]');
   if (!meta || !window.MutationObserver) return;
   function sync() {
-    var night = document.documentElement.classList.contains('is-night-root') || document.body.classList.contains('is-night');
-    meta.setAttribute('content', night ? '#141416' : '#F7F3E8');
+    var b = document.body, c = b.classList;
+    var night = document.documentElement.classList.contains('is-night-root') || c.contains('is-night');
+    var col;
+    if (!c.contains('is-open')) col = night ? '#0D1320' : '#F6F5EF';      /* صفحه‌ی لنچ */
+    else if (night) col = '#0B1223';                                       /* حالت شب */
+    else if (c.contains('theme-sepia')) col = '#F5ECD8';                   /* حالت کاغذی */
+    else if (c.contains('is-reading')) col = '#FFFFFF';                    /* مطالعه‌ی روز */
+    else col = '#FBFAF8';                                                  /* فهرست روز */
+    if (meta.getAttribute('content') !== col) meta.setAttribute('content', col);
   }
   new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });

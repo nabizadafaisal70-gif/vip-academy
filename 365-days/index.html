@@ -7878,15 +7878,8 @@ body.is-night .farewell .fw-hero::after { content: ""; position: absolute; inset
     else col = '#FBFAF8';                                                  /* فهرست روز */
     if (meta.getAttribute('content') !== col) meta.setAttribute('content', col);
   }
-  /* نوار بالای گوشی را اندکی دیرتر از صفحه عوض می‌کنیم تا با نقاشی صفحه هم‌زمان شود */
-  var pending = null, first = true;
-  function schedule() {
-    if (first) { first = false; sync(); return; }
-    if (pending) clearTimeout(pending);
-    pending = setTimeout(function () { pending = null; sync(); }, 110);
-  }
-  new MutationObserver(schedule).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-  new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   sync();
 })();
 </script>

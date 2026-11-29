@@ -2875,6 +2875,12 @@ body.is-night .farewell .fw-hero::after { content: ""; position: absolute; inset
   .splash .brand { animation: splashFadeIn 0.6s ease 0.3s both; }
   body.is-open .splash,
   body.is-night.is-open .splash { transform: none; opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s linear 0.45s; }
+  /* نوار بالا: لبه‌ی بالای صفحه نرم در رنگ نوار وضعیت محو می‌شود (فقط در حالت نصب‌شده) */
+  /* لبه‌ی پایین: در شب و کاغذی، نرم در رنگ ثابتِ نوار پایین گوشی محو می‌شود (فقط در حالت نصب‌شده) */
+  #nbNavScrim, #nbStatusScrim { display: none; }
+  html.is-standalone #nbNavScrim { display: block; position: fixed; left: 0; right: 0; bottom: 0; height: 14px; min-height: 0; margin: 0; padding: 0; z-index: 2147483000; pointer-events: none; opacity: 0; background: linear-gradient(to top, #FBFAF8, rgba(251, 250, 248, 0)); }
+  html.is-standalone.is-night-root #nbNavScrim, html.is-standalone body.is-night #nbNavScrim, html.is-standalone body.theme-sepia #nbNavScrim { opacity: 1; }
+  html.is-standalone #nbStatusScrim { display: block; position: fixed; left: 0; right: 0; top: 0; height: 12px; min-height: 0; margin: 0; padding: 0; z-index: 2147483000; pointer-events: none; background: linear-gradient(to bottom, var(--nb-status, transparent), transparent); }
 </style>
 </head>
 <body>
@@ -7873,10 +7879,19 @@ body.is-night .farewell .fw-hero::after { content: ""; position: absolute; inset
     var col;
     if (!c.contains('is-open')) col = night ? '#0D1320' : '#F6F5EF';      /* صفحه‌ی لنچ */
     else if (night) col = '#0B1223';                                       /* حالت شب */
-    else if (c.contains('theme-sepia')) col = '#F5ECD8';                   /* حالت کاغذی */
+    else if (c.contains('theme-sepia')) col = c.contains('is-reading') ? '#F5ECD8' : '#FCFAF2';   /* حالت کاغذی: مطالعه / فهرست */
     else if (c.contains('is-reading')) col = '#FFFFFF';                    /* مطالعه‌ی روز */
     else col = '#FBFAF8';                                                  /* فهرست روز */
     if (meta.getAttribute('content') !== col) meta.setAttribute('content', col);
+    document.documentElement.style.setProperty('--nb-status', col);
+  }
+  if (!document.getElementById('nbNavScrim')) {
+    var nav = document.createElement('div'); nav.id = 'nbNavScrim'; nav.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(nav);
+  }
+  if (!document.getElementById('nbStatusScrim')) {
+    var scrim = document.createElement('div'); scrim.id = 'nbStatusScrim'; scrim.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(scrim);
   }
   new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });

@@ -1,6 +1,6 @@
 /* سرویس‌ورکر: پوسته‌ی برنامه را ذخیره می‌کند (آفلاین)، اعلان‌های push را نمایش می‌دهد و کلیک روی اعلان را به روز مربوطه می‌برد. مسیرها نسبی‌اند تا روی هر زیرمسیرِ دامنه کار کنند. */
-const CACHE = 'nabizada365-v602';
-const CORE = ['./', './index.html', './manifest.webmanifest', './assets/app-icon-180.png', './assets/app-icon-1024.png'];
+const CACHE = 'nabizada365-v603';
+const CORE = ['./', './index.html', './manifest.webmanifest', './assets/app-icon-180.png', './assets/app-icon-1024.png', './assets/app-icon-192.png', './assets/app-icon-512.png', './assets/app-icon-maskable-blue-512.png'];
 const ICON = './assets/app-icon-180.png';
 const DEFAULT_TITLE = '۳۶۵ روز با پیامبر ﷺ';
 
@@ -22,10 +22,15 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  /* صفحه‌ها (navigate) با هر ?day=N یا پارامتر دیگر، یک نسخهٔ ذخیره‌شده دارند و آفلاین هم باز می‌شوند */
+  const nav = req.mode === 'navigate';
   event.respondWith(
     caches.open(CACHE).then((c) =>
-      c.match(req).then((cached) => {
-        const net = fetch(req).then((res) => { if (res && res.ok) c.put(req, res.clone()); return res; }).catch(() => cached);
+      (nav ? c.match(req, { ignoreSearch: true }) : c.match(req)).then((cached) => {
+        const net = fetch(req).then((res) => {
+          if (res && res.ok) { const u = new URL(req.url); u.search = ''; c.put(nav ? u.href : req, res.clone()); }
+          return res;
+        }).catch(() => cached || (nav ? c.match('./index.html') : undefined));
         return cached || net;
       })
     )

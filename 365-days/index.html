@@ -4498,6 +4498,7 @@ body.is-night .farewell .fw-hero::after { content: ""; position: absolute; inset
         <button class="more-row" type="button" data-act="help"><span>راهنمای امکاناتِ برنامه</span><svg class="more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
         <button class="more-row" type="button" data-act="install" id="installRow"><span>نصب روی صفحه‌ی اصلی</span><svg class="more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
         <button class="more-row" type="button" data-act="feedback"><span>ارسال نظر و بازخورد</span><svg class="more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="more-row" type="button" data-act="privacy"><span>سیاست حفظ حریم خصوصی</span><svg class="more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
         <div class="more-row is-static" id="verRow"><span>اطلاعات نسخه</span><em>Version 1.0.0</em></div>
       </div>
     </section>
@@ -7537,6 +7538,7 @@ body.is-night .farewell .fw-hero::after { content: ""; position: absolute; inset
       else if (act === 'about') { var a = document.getElementById('aboutBtn'); if (a) a.click(); }
       else if (act === 'install') { if (!window.nbInstallNow()) openSheet(document.getElementById('sheetInstall')); }
       else if (act === 'help') { openSheet(document.getElementById('sheetHelp')); }
+      else if (act === 'privacy') { var pl = document.createElement('a'); pl.href = 'https://nabizadaacademy.com/privacy-policy/'; pl.target = '_blank'; pl.rel = 'noopener noreferrer'; document.body.appendChild(pl); pl.click(); pl.remove(); }
     }
   });
 })();

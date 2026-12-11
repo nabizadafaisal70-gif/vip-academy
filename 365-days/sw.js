@@ -1,5 +1,5 @@
 /* سرویس‌ورکر: پوسته‌ی برنامه را ذخیره می‌کند (آفلاین)، اعلان‌های push را نمایش می‌دهد و کلیک روی اعلان را به روز مربوطه می‌برد. مسیرها نسبی‌اند تا روی هر زیرمسیرِ دامنه کار کنند. */
-const CACHE = 'nabizada365-v604';
+const CACHE = 'nabizada365-v605';
 const CORE = ['./', './index.html', './manifest.webmanifest', './assets/app-icon-180.png', './assets/app-icon-1024.png', './assets/app-icon-192.png', './assets/app-icon-512.png', './assets/app-icon-maskable-blue-512.png', './assets/font-vazirmatn-vf.woff2', './assets/font-amiri-regular.woff2', './assets/font-amiri-bold.woff2', './assets/font-amiri-quran-regular.woff2'];
 const ICON = './assets/app-icon-180.png';
 const DEFAULT_TITLE = '۳۶۵ روز با پیامبر ﷺ';

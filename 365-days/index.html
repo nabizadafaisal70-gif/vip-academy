@@ -94,7 +94,7 @@
     width: 100%;
     max-width: 480px;
     height: 100%;
-    height: 100dvh;
+    height: 100svh;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -246,7 +246,7 @@
   .cta, .about-cta { position: relative; overflow: hidden; }
   .cta > *, .about-cta > * { position: relative; z-index: 1; }
   .cta::after, .about-cta::after { content: ''; position: absolute; top: -10%; left: -40%; width: 26%; height: 120%; background: linear-gradient(120deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.28) 50%, rgba(255, 255, 255, 0) 70%); pointer-events: none; z-index: 0; animation: ctaShine 3.5s ease-in-out infinite; }
-  @keyframes ctaShine { 0%, 55% { left: -40%; } 100% { left: 130%; } }
+  @keyframes ctaShine { 0%, 55% { transform: translateX(0); } 100% { transform: translateX(653.8462%); } }
   @media (prefers-reduced-motion: reduce) { .cta::after, .about-cta::after { animation: none; display: none; } }
 
   .cta:active { transform: scale(0.97); }
@@ -299,7 +299,7 @@
     width: 100%;
     max-width: 480px;
     height: 100%;
-    height: 100dvh;
+    height: 100svh;
     display: flex;
     flex-direction: column;
     background: radial-gradient(circle at 50% 0%, #FFFDF9 0%, #F7F3E8 55%, #EFE8D5 100%);
@@ -475,7 +475,7 @@
     width: 100%;
     max-width: 480px;
     height: 100%;
-    height: 100dvh;
+    height: 100svh;
     display: flex;
     flex-direction: column;
     background: #FBF8F1;
@@ -1512,7 +1512,7 @@
   @keyframes autoBob { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(2px); } }
   .auto-shine { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; pointer-events: none; }
   .auto-shine::after { content: ''; position: absolute; top: -20%; left: -60%; width: 45%; height: 140%; background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0) 100%); transform: rotate(18deg); animation: autoShine 3.6s ease-in-out infinite; }
-  @keyframes autoShine { 0%, 45% { left: -60%; } 100% { left: 130%; } }
+  @keyframes autoShine { 0%, 45% { transform: translateX(0) rotate(18deg); } 100% { transform: translateX(422.2222%) rotate(18deg); } }
   .auto-badge { position: absolute; top: -5px; right: -5px; min-width: 22px; height: 16px; padding: 0 5px; border-radius: 999px; background: #FFFFFF; color: #0848B8; font-size: 12px; font-weight: 700; line-height: 16px; text-align: center; direction: ltr; box-shadow: 0 2px 6px rgba(15, 28, 63, 0.18); }
   .auto-badge:empty { display: none; }
   .auto-menu { position: fixed; left: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 74px); z-index: 42; display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.7); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: 0 10px 28px rgba(15, 28, 63, 0.16); opacity: 0; visibility: hidden; transform: translateY(8px) scale(0.96); transform-origin: bottom left; transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), visibility 0s linear 0.3s; }
@@ -1763,6 +1763,34 @@
   .more-row.is-soon, .more-row.is-static { cursor: default; color: #9CA3AF; }
   .more-row.is-soon em { color: #9CA3AF; }
   .more-row:not(:disabled):active { background: rgba(15, 28, 63, 0.04); }
+  /* ===== Charity Foundation card (More tab) - clean golden orbit (GPU-only motion) ===== */
+  .more-feature { padding: 14px 16px; border-bottom: 1px solid rgba(15, 28, 63, 0.07); }
+  .more-row.more-charity { position: relative; overflow: hidden; isolation: isolate; width: 100%; gap: 12px; justify-content: flex-start; padding: 13px 14px; border: 1px solid rgba(232, 152, 8, 0.3); border-radius: 16px; background: transparent; color: #3B2A14; box-shadow: 0 2px 8px rgba(232, 152, 8, 0.07); }
+  .more-row.more-charity:not(:disabled):active { transform: scale(0.99); }
+  .more-charity::before { content: ''; position: absolute; left: 50%; top: 50%; width: 900px; height: 900px; margin: -450px 0 0 -450px; z-index: -3; pointer-events: none; background: conic-gradient(rgba(232, 152, 8, 0.28) 0deg, rgba(255, 194, 56, 1) 40deg, rgba(232, 152, 8, 0.28) 90deg, rgba(232, 152, 8, 0.28) 200deg, rgba(255, 194, 56, 0.8) 245deg, rgba(232, 152, 8, 0.28) 290deg, rgba(232, 152, 8, 0.28) 360deg); animation: mcOrbit 9s linear infinite; will-change: transform; }
+  .more-charity::after { content: ''; position: absolute; inset: 1px; z-index: -2; pointer-events: none; border-radius: 14px; background: #FFFDF8; }
+  .more-charity .mc-sheen { position: absolute; top: 0; bottom: 0; left: 0; width: 38%; z-index: -1; pointer-events: none; background: linear-gradient(100deg, rgba(255, 214, 120, 0), rgba(255, 214, 120, 0.22), rgba(255, 214, 120, 0)); transform: translateX(-130%) skewX(-16deg); animation: mcSheen 9s ease-in-out infinite; will-change: transform; }
+  .more-charity > * { pointer-events: none; }
+  .more-charity .mc-ico { width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #E08F00; background: #fff; box-shadow: 0 1px 5px rgba(232, 152, 8, 0.22); }
+  .more-charity .mc-ico svg { width: 20px; height: 20px; }
+  .more-charity .mc-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .more-charity .mc-txt b { font-size: 15px; font-weight: 700; color: #2B1D0A; }
+  .more-charity .mc-txt small { font-size: 12px; color: #8F5C06; }
+  .more-charity .more-chev { color: #C27A00; }
+  @keyframes mcOrbit { to { transform: rotate(360deg); } }
+  @keyframes mcSheen { 0% { transform: translateX(-130%) skewX(-16deg); } 55%, 100% { transform: translateX(330%) skewX(-16deg); } }
+  body.is-night .more-feature { border-bottom-color: rgba(255, 255, 255, 0.07); }
+  body.is-night .more-row.more-charity { border-color: rgba(243, 201, 105, 0.4); color: #F8EFD4; box-shadow: 0 0 14px rgba(243, 201, 105, 0.26); }
+  body.is-night .more-charity::before { background: conic-gradient(rgba(243, 201, 105, 0.34) 0deg, rgba(255, 228, 140, 1) 40deg, rgba(243, 201, 105, 0.34) 90deg, rgba(243, 201, 105, 0.34) 200deg, rgba(255, 228, 140, 0.85) 245deg, rgba(243, 201, 105, 0.34) 290deg, rgba(243, 201, 105, 0.34) 360deg); }
+  body.is-night .more-charity::after { background: #242A3B; }
+  body.is-night .more-charity .mc-sheen { background: linear-gradient(100deg, rgba(243, 201, 105, 0), rgba(243, 201, 105, 0.12), rgba(243, 201, 105, 0)); }
+  body.is-night .more-charity .mc-txt b { color: #F8EFD4; }
+  body.is-night .more-charity .mc-txt small { color: #E5C158; }
+  body.is-night .more-charity .mc-ico { color: #F3C969; background: rgba(243, 201, 105, 0.16); box-shadow: none; }
+  body.is-night .more-row.more-charity .more-chev { color: #E5C158; }
+  body.theme-sepia .more-row.more-charity { border-color: rgba(154, 106, 18, 0.35); }
+  body.theme-sepia .more-charity::after { background: #FBF5E6; }
+  @media (prefers-reduced-motion: reduce) { .more-charity::before, .more-charity .mc-sheen { animation: none; } }
 
   body.is-night .list-inner.is-more .list-nav { background: rgba(10, 20, 40, 0.5); }
   body.is-night .tabbar { background: rgba(28, 28, 30, 0.72); border-color: rgba(255, 255, 255, 0.08); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
@@ -4499,6 +4527,7 @@ body.is-night .farewell .fw-hero::after { content: ""; position: absolute; inset
         <button class="more-row" type="button" data-act="install" id="installRow"><span>نصب روی صفحه‌ی اصلی</span><svg class="more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
         <button class="more-row" type="button" data-act="feedback"><span>ارسال نظر و بازخورد</span><svg class="more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
         <button class="more-row" type="button" data-act="privacy"><span>سیاست حفظ حریم خصوصی</span><svg class="more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div class="more-feature"><button class="more-row more-charity" type="button" data-act="charity"><i class="mc-sheen" aria-hidden="true"></i><span class="mc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.2l-1.45-1.32C5.4 15.2 2 12.1 2 8.3 2 5.2 4.4 2.8 7.5 2.8c1.74 0 3.41.81 4.5 2.09 1.09-1.28 2.76-2.09 4.5-2.09 3.1 0 5.5 2.4 5.5 5.5 0 3.8-3.4 6.9-8.55 11.58L12 21.2z"/></svg></span><span class="mc-txt"><b>بنیاد خیریه نبی‌زاده</b><small>دستانِ مهربان</small></span><svg class="more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>
         <div class="more-row is-static" id="verRow"><span>اطلاعات نسخه</span><em>Version 1.0.0</em></div>
       </div>
     </section>
@@ -7538,6 +7567,7 @@ body.is-night .farewell .fw-hero::after { content: ""; position: absolute; inset
       else if (act === 'about') { var a = document.getElementById('aboutBtn'); if (a) a.click(); }
       else if (act === 'install') { if (!window.nbInstallNow()) openSheet(document.getElementById('sheetInstall')); }
       else if (act === 'help') { openSheet(document.getElementById('sheetHelp')); }
+      else if (act === 'charity') { var cl = document.createElement('a'); cl.href = 'https://nabizadaacademy.com/#charity'; cl.target = '_blank'; cl.rel = 'noopener noreferrer'; document.body.appendChild(cl); cl.click(); cl.remove(); }
       else if (act === 'privacy') { var pl = document.createElement('a'); pl.href = 'https://nabizadaacademy.com/privacy-policy/'; pl.target = '_blank'; pl.rel = 'noopener noreferrer'; document.body.appendChild(pl); pl.click(); pl.remove(); }
     }
   });

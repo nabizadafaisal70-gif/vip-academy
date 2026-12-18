@@ -1,1 +1,8 @@
-
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.nabizadaacademy.days365",
+        "sha256_cert_fingerprints": ["1C:E5:56:6F:C8:34:E6:10:D4:ED:09:FB:59:85:F4:BC:CF:51:52:23:57:60:80:38:5C:A4:4C:DA:52:DA:0B:42"]
+      }
+    }]

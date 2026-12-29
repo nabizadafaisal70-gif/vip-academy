@@ -23815,7 +23815,7 @@ function fallback(){try{var lg=((BK&&BK.speech)||'en-US').split('-')[0];var a=sp
 try{
 if(st.spk){stopAll();st.spk=false;render();return}
 var pf=st.plan.listenFile&&st.plan.listenFile[st.stage];
-if(pf){var pa=spkAud||new Audio();spkAud=pa;pa.preload='none';pa.src='assets/audio/placement/'+pf;st.audio=pa;st.spk=true;st.lNoSpeech=false;render();pa.onended=function(){st.audio=null;st.spk=false;render()};pa.onerror=function(){st.audio=null;fallback()};var pp=pa.play();if(pp&&pp.catch)pp.catch(function(){st.audio=null;fallback()});return}
+if(pf){var pa=spkAud||new Audio();spkAud=pa;pa.preload='none';pa.src='assets/audio/placement/'+({en:'english',tr:'turkish',de:'german',ar:'arabic'}[pf.slice(0,2)]||'english')+'/'+pf;st.audio=pa;st.spk=true;st.lNoSpeech=false;render();pa.onended=function(){st.audio=null;st.spk=false;render()};pa.onerror=function(){st.audio=null;fallback()};var pp=pa.play();if(pp&&pp.catch)pp.catch(function(){st.audio=null;fallback()});return}
 if(spkAud===null){try{spkAud=new Audio();spkAud.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAAABkYXRhAAAAAA==';var up=spkAud.play();if(up&&up.catch)up.catch(function(){})}catch(e){}}
 if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){fallback();return}
 var go=function(){

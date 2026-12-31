@@ -1,8 +1,8 @@
-/* Slow iMe-like snow, preview parameters, NOT published.
-   Barely noticeable: fall 4-12 px/s, ~28 flakes mobile / max 45 desktop,
-   tiny approved sizes (84% dots r0.8-2.2px, 16% six-arm r3-5.5px),
-   low opacity, gentle sway. Adaptive colour per section: soft white over cream/white (never dark/grey),
-   white over blue/dark, lerped smoothly
+/* iMe white-background snow, preview parameters, NOT published.
+   Fall 4-12 px/s, ~28 flakes mobile / max 45 desktop, gentle sway.
+   Light sections: 65% outlined six-arm snowflake shapes (r2.4-4.2px, grey-blue,
+   opacity .45-.7) + 35% tiny dots (r0.7-1.6px) — shaped flakes read as snow.
+   Dark/blue sections: white flakes/dots, lerped smoothly
    as a flake crosses sections. Background only, pointer-events none. */
 (function(){"use strict";
 if(Date.now()>new Date("2027-03-01T00:00:00+04:30").getTime())return;
@@ -12,13 +12,13 @@ var c=document.createElement("canvas");c.setAttribute("aria-hidden","true");
 c.style.cssText=host.id==="fx"?"position:absolute;inset:0;width:100%;height:100%;pointer-events:none":"position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1";
 host.appendChild(c);
 var x=c.getContext("2d"),W,H,flakes=[],raf=null,last=0,tick=0;
-var LIGHT=[248,251,255],WHITE=[255,255,255];
+var LIGHT=[118,138,163],WHITE=[255,255,255];
 function rnd(a,b){return a+Math.random()*(b-a)}
-function make(any){var shape=Math.random()<0.16;
+function make(any){var shape=Math.random()<0.65;
 return{x:rnd(0,W||innerWidth),y:any?rnd(0,H||innerHeight):rnd(-10,-2),shape:shape,
-r:shape?rnd(3,5.5):rnd(0.8,2.2),vy:rnd(4,12),sway:rnd(1.5,4),phase:rnd(0,6.283),
+r:shape?rnd(2.4,4.2):rnd(0.7,1.6),vy:rnd(4,12),sway:rnd(1.5,4),phase:rnd(0,6.283),
 swaySpeed:rnd(0.15,0.4),drift:rnd(-1,1.5),spin:rnd(-0.08,0.08),rot:rnd(0,6.283),
-a:shape?rnd(0.3,0.5):rnd(0.25,0.55),fade:rnd(0.75,1),
+a:shape?rnd(0.45,0.7):rnd(0.3,0.5),fade:rnd(0.75,1),
 rgb:LIGHT.slice(),target:LIGHT}}
 function resize(){var dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
 c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
@@ -38,7 +38,7 @@ f.target=lum<0.55?WHITE:LIGHT;return}}
 function draw(f,al){var col="rgba("+Math.round(f.rgb[0])+","+Math.round(f.rgb[1])+","+Math.round(f.rgb[2])+","+al+")";
 x.fillStyle=col;x.strokeStyle=col;
 if(!f.shape){x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill();return}
-x.save();x.translate(f.x,f.y);x.rotate(f.rot);x.lineWidth=0.8;x.lineCap="round";
+x.save();x.translate(f.x,f.y);x.rotate(f.rot);x.lineWidth=0.9;x.lineCap="round";
 for(var i=0;i<6;i++){x.save();x.rotate(i*Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,-f.r);
 x.moveTo(0,-f.r*0.6);x.lineTo(-f.r*0.3,-f.r*0.85);x.moveTo(0,-f.r*0.6);x.lineTo(f.r*0.3,-f.r*0.85);
 x.stroke();x.restore()}x.restore()}

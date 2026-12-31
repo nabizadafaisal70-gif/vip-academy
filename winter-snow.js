@@ -1,8 +1,8 @@
 /* Slow iMe-like snow, preview parameters, NOT published.
    Barely noticeable: fall 4-12 px/s, ~28 flakes mobile / max 45 desktop,
    tiny approved sizes (84% dots r0.8-2.2px, 16% six-arm r3-5.5px),
-   low opacity, gentle sway. Adaptive colour per section: very pale
-   blue-grey over cream/white, white over blue/dark, lerped smoothly
+   low opacity, gentle sway. Adaptive colour per section: soft white over cream/white (never dark/grey),
+   white over blue/dark, lerped smoothly
    as a flake crosses sections. Background only, pointer-events none. */
 (function(){"use strict";
 if(Date.now()>new Date("2027-03-01T00:00:00+04:30").getTime())return;
@@ -12,7 +12,7 @@ var c=document.createElement("canvas");c.setAttribute("aria-hidden","true");
 c.style.cssText=host.id==="fx"?"position:absolute;inset:0;width:100%;height:100%;pointer-events:none":"position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1";
 host.appendChild(c);
 var x=c.getContext("2d"),W,H,flakes=[],raf=null,last=0,tick=0;
-var LIGHT=[168,190,216],WHITE=[255,255,255];
+var LIGHT=[248,251,255],WHITE=[255,255,255];
 function rnd(a,b){return a+Math.random()*(b-a)}
 function make(any){var shape=Math.random()<0.16;
 return{x:rnd(0,W||innerWidth),y:any?rnd(0,H||innerHeight):rnd(-10,-2),shape:shape,

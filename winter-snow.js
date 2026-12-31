@@ -1,9 +1,9 @@
-/* iMe white-background snow, preview parameters, NOT published.
-   Fall 4-12 px/s, ~55 flakes mobile / max 90 desktop (iMe density), gentle sway.
-   Light sections: 65% outlined six-arm snowflake shapes (r2.9-5.0px, grey-blue,
-   opacity .45-.7) + 35% tiny dots (r0.7-1.6px) — shaped flakes read as snow.
-   Dark/blue sections: white flakes/dots, lerped smoothly
-   as a flake crosses sections. Background only, pointer-events none. */
+/* iMe-measured snow (frames from Mohammad's iMe videos, 2026-12-31):
+   shaped flakes ~6-17px diameter, medium flakes fall ~40 css px/s,
+   ~15 flakes per 512x124 css band. Fall speed scales with size
+   (~23px/s small to ~45px/s large), 80 mobile / max 170 desktop,
+   flakes gently fade in/out as in iMe. Light: grey-blue shapes+dots;
+   dark/blue: white. Background only, pointer-events none. */
 (function(){"use strict";
 if(Date.now()>new Date("2027-03-01T00:00:00+04:30").getTime())return;
 /* Winter: hide site rising gold dots (.dot) so only snowfall shows;
@@ -17,15 +17,15 @@ host.appendChild(c);
 var x=c.getContext("2d"),W,H,flakes=[],raf=null,last=0,tick=0;
 var LIGHT=[118,138,163],WHITE=[255,255,255];
 function rnd(a,b){return a+Math.random()*(b-a)}
-function make(any){var shape=Math.random()<0.65;
-return{x:rnd(0,W||innerWidth),y:any?rnd(0,H||innerHeight):rnd(-10,-2),shape:shape,
-r:shape?rnd(2.9,5.0):rnd(0.7,1.6),vy:rnd(4,12),sway:rnd(1.5,4),phase:rnd(0,6.283),
+function make(any){var shape=Math.random()<0.45;
+var f={x:rnd(0,W||innerWidth),y:any?rnd(0,H||innerHeight):rnd(-10,-2),shape:shape,
+r:shape?rnd(3.0,7.5):rnd(0.8,2.0),vy:0,sway:rnd(2,6),phase:rnd(0,6.283),pulse:rnd(0,6.283),pulseSpeed:rnd(0.25,0.6),
 swaySpeed:rnd(0.15,0.4),drift:rnd(-1,1.5),spin:rnd(-0.08,0.08),rot:rnd(0,6.283),
 a:shape?rnd(0.45,0.7):rnd(0.3,0.5),fade:rnd(0.75,1),
-rgb:LIGHT.slice(),target:LIGHT}}
+rgb:LIGHT.slice(),target:LIGHT};f.vy=(f.shape?10+f.r*4.5:rnd(16,36))+rnd(-3,5);return f}
 function resize(){var dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
 c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
-var t=W<640?55:Math.min(90,Math.round(W*H/22500));
+var t=W<640?80:Math.min(170,Math.round(W*H/7500));
 while(flakes.length<t)flakes.push(make(true));flakes.length=t}
 /* Sample the background under a flake (staggered, a few flakes per
    frame) and pick white over dark/blue sections, pale over light. */
@@ -48,11 +48,11 @@ x.stroke();x.restore()}x.restore()}
 function frame(t){raf=requestAnimationFrame(frame);
 var dt=Math.min(0.05,(t-last)/1000||0.016);last=t;tick++;x.clearRect(0,0,W,H);
 for(var i=0;i<flakes.length;i++){var f=flakes[i];
-f.y+=f.vy*dt;f.phase+=dt*f.swaySpeed;f.x+=(Math.sin(f.phase)*f.sway+f.drift)*dt;f.rot+=f.spin*dt;
+f.y+=f.vy*dt;f.phase+=dt*f.swaySpeed;f.pulse+=dt*f.pulseSpeed;f.x+=(Math.sin(f.phase)*f.sway+f.drift)*dt;f.rot+=f.spin*dt;
 if(f.x<-12)f.x=W+10;if(f.x>W+12)f.x=-10;
 if((tick+i)%45===0)sample(f);
 for(var k=0;k<3;k++)f.rgb[k]+=(f.target[k]-f.rgb[k])*Math.min(1,dt*1.6);
-var p=f.y/(H+20),al=f.a*(p>f.fade?Math.max(0,1-(p-f.fade)/(1-f.fade)):1);
+var p=f.y/(H+20),al=f.a*(0.6+0.4*Math.sin(f.pulse))*(p>f.fade?Math.max(0,1-(p-f.fade)/(1-f.fade)):1);
 if(f.y>H+12||(al<=0&&p>f.fade)){flakes[i]=make(false);continue}
 draw(f,al)}}
 function start(){if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}

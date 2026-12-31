@@ -1,5 +1,5 @@
 /* iMe white-background snow, preview parameters, NOT published.
-   Fall 4-12 px/s, ~28 flakes mobile / max 45 desktop, gentle sway.
+   Fall 4-12 px/s, ~55 flakes mobile / max 90 desktop (iMe density), gentle sway.
    Light sections: 65% outlined six-arm snowflake shapes (r2.9-5.0px, grey-blue,
    opacity .45-.7) + 35% tiny dots (r0.7-1.6px) — shaped flakes read as snow.
    Dark/blue sections: white flakes/dots, lerped smoothly
@@ -25,7 +25,7 @@ a:shape?rnd(0.45,0.7):rnd(0.3,0.5),fade:rnd(0.75,1),
 rgb:LIGHT.slice(),target:LIGHT}}
 function resize(){var dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
 c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
-var t=W<640?28:Math.min(45,Math.round(W*H/45000));
+var t=W<640?55:Math.min(90,Math.round(W*H/22500));
 while(flakes.length<t)flakes.push(make(true));flakes.length=t}
 /* Sample the background under a flake (staggered, a few flakes per
    frame) and pick white over dark/blue sections, pale over light. */

@@ -10,7 +10,11 @@
    so each gets its own canvas inside the panel: above the panel
    background, below its content (panel children are z-index:1),
    so snow falls behind the text on blue too. Panel layers animate
-   only while on screen. */
+   only while on screen. Opaque full-screen overlays (.vf-ov
+   certificate verification, #aiv AI view, #egp grammar page) cover
+   the page layer the same way, so each gets a fixed canvas inside
+   the overlay: above its background, below its content, visible
+   throughout its scroll, animating only while the overlay is open. */
 (function(){"use strict";
 if(Date.now()>new Date("2027-03-01T00:00:00+04:30").getTime())return;
 /* Winter: hide site rising gold dots (.dot) so only snowfall shows;
@@ -87,15 +91,37 @@ es.forEach(function(e){panels.forEach(function(L){if(L.el===e.target)L.visible=e
 panels.forEach(function(L){io.observe(L.el)})}else panels.forEach(function(L){L.visible=true});
 if(window.ResizeObserver){var ro=new ResizeObserver(sizePanels);
 panels.forEach(function(L){ro.observe(L.el)})}
-/* Theme toggle flips panel colour; recheck a few times a second. */
+/* Opaque full-screen overlays: fixed canvas inside the overlay
+   (its own stacking context keeps it there), behind content. */
+var overlays=[];
+function raiseKids(el,c){for(var i=0;i<el.children.length;i++){var ch=el.children[i];
+if(ch!==c&&getComputedStyle(ch).position==="static"){ch.style.position="relative";ch.style.zIndex="1"}}}
+function sizeOverlay(L){size(L,innerWidth,innerHeight,innerWidth<640?80:Math.min(170,Math.round(innerWidth*innerHeight/7500)))}
+function overlaySnow(el){if(!el||el.__nbSnow)return;el.__nbSnow=1;
+var c=document.createElement("canvas");c.setAttribute("aria-hidden","true");
+c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0";
+el.insertBefore(c,el.firstChild);raiseKids(el,c);
+var L=layer(c,panelColour(el));L.el=el;L.canvas=c;L.visible=false;
+overlays.push(L);layers.push(L);sizeOverlay(L)}
+function overlayState(){overlays.forEach(function(L){var cs=getComputedStyle(L.el);
+var open=cs.display!=="none"&&cs.visibility!=="hidden"&&!L.el.hidden;
+if(open){raiseKids(L.el,L.canvas);if(!L.visible)sizeOverlay(L)}
+L.visible=open;var col=panelColour(L.el);
+if(col!==L.fixed){L.fixed=col;L.flakes.forEach(function(f){f.target=col})}})}
+document.querySelectorAll(".vf-ov,#aiv,#egp").forEach(overlaySnow);
+if(window.MutationObserver)new MutationObserver(function(){
+var eg=document.getElementById("egp");if(eg)overlaySnow(eg)}).observe(document.body,{childList:true});
+/* Theme toggle flips panel colour; recheck a few times a second.
+   Same tick tracks overlay open/closed so its snow only animates
+   while the overlay is showing. */
 setInterval(function(){panels.forEach(function(L){var col=panelColour(L.el);
-if(col!==L.fixed){L.fixed=col;L.flakes.forEach(function(f){f.target=col})}})},400);
+if(col!==L.fixed){L.fixed=col;L.flakes.forEach(function(f){f.target=col})}});overlayState()},400);
 var raf=null,last=0,tick=0;
 function frame(t){raf=requestAnimationFrame(frame);
 var dt=Math.min(0.05,(t-last)/1000||0.016);last=t;tick++;
 layers.forEach(function(L){if(L.visible&&L.W>0)step(L,dt,tick)})}
 function start(){if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
 function stop(){if(raf){cancelAnimationFrame(raf);raf=null}}
-addEventListener("resize",function(){sizeMain();sizePanels()});
+addEventListener("resize",function(){sizeMain();sizePanels();overlays.forEach(sizeOverlay)});
 document.addEventListener("visibilitychange",function(){document.hidden?stop():start()});
 sizeMain();sizePanels();start();})();

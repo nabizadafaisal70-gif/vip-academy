@@ -57,8 +57,14 @@ var p=f.y/(L.H+20),al=f.a*(0.6+0.4*Math.sin(f.pulse))*(p>f.fade?Math.max(0,1-(p-
 if(f.y>L.H+12||(al<=0&&p>f.fade)){L.flakes[i]=make(L,false);continue}
 draw(L,f,al)}}
 function layer(canvas,fixed){return{c:canvas,x:canvas.getContext("2d"),W:0,H:0,flakes:[],fixed:fixed||null,visible:true}}
-function size(L,w,h,count){var dpr=Math.min(devicePixelRatio||1,2);L.W=w;L.H=h;
-L.c.width=w*dpr;L.c.height=h*dpr;L.x.setTransform(dpr,0,0,dpr,0,0);
+/* iOS-safe canvas sizing: Safari purges page content when total
+   canvas pixels grow too large, so touch devices render at DPR 1
+   and every canvas is capped at ~1.6M backing pixels. */
+var TOUCH=window.matchMedia&&matchMedia("(pointer: coarse)").matches;
+function size(L,w,h,count){var dpr=TOUCH?1:Math.min(devicePixelRatio||1,1.5);
+var px=w*h*dpr*dpr;if(px>1600000)dpr*=Math.sqrt(1600000/px);
+L.W=w;L.H=h;L.c.width=Math.max(1,Math.round(w*dpr));L.c.height=Math.max(1,Math.round(h*dpr));
+L.x.setTransform(dpr,0,0,dpr,0,0);
 while(L.flakes.length<count)L.flakes.push(make(L,true));L.flakes.length=count}
 /* Main page-background layer in .fx (behind everything). */
 var host=document.getElementById("fx")||document.body;
@@ -66,7 +72,7 @@ var mc=document.createElement("canvas");mc.setAttribute("aria-hidden","true");
 mc.style.cssText=host.id==="fx"?"position:absolute;inset:0;width:100%;height:100%;pointer-events:none":"position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1";
 host.appendChild(mc);
 var main=layer(mc,null),layers=[main];
-function sizeMain(){size(main,innerWidth,innerHeight,innerWidth<640?80:Math.min(170,Math.round(innerWidth*innerHeight/7500)))}
+function sizeMain(){size(main,innerWidth,innerHeight,innerWidth<640?60:Math.min(170,Math.round(innerWidth*innerHeight/7500)))}
 /* Panel layers: canvas inside each opaque panel, above its
    background, below its content. Footer is always blue (white
    flakes); courses panel is blue in dark mode, cream in light. */
@@ -77,15 +83,24 @@ var cs=getComputedStyle(el);
 if(cs.position==="static")el.style.position="relative";
 if(cs.overflow==="visible")el.style.overflow="hidden";
 var c=document.createElement("canvas");c.setAttribute("aria-hidden","true");
-c.style.cssText="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;border-radius:inherit";
+c.style.cssText="position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:0;border-radius:inherit";
 el.insertBefore(c,el.firstChild);
 /* Keep panel content above the snow (courses children already
    z-index:1 in site CSS; footer .wrap needs it set). */
 for(var i=0;i<el.children.length;i++){var ch=el.children[i];
 if(ch!==c&&getComputedStyle(ch).position!=="absolute"){ch.style.position="relative";ch.style.zIndex="1"}}
 var L=layer(c,panelColour(el));L.el=el;L.visible=false;panels.push(L);layers.push(L)});
+/* Panel canvas is only a viewport-height band (never the full tall
+   panel) and slides to the visible part of the panel on scroll. */
 function sizePanels(){panels.forEach(function(L){var r=L.el.getBoundingClientRect();
-if(r.width>0&&r.height>0)size(L,r.width,r.height,Math.max(20,Math.min(170,Math.round(r.width*r.height/7500))))})}
+if(r.width>0&&r.height>0){var bh=Math.min(r.height,innerHeight);
+L.c.style.height=bh+"px";L.panelH=r.height;
+size(L,r.width,bh,Math.max(20,Math.min(170,Math.round(r.width*bh/7500))));
+placePanel(L,r)}})}
+function placePanel(L,r){r=r||L.el.getBoundingClientRect();
+var top=Math.max(0,Math.min((L.panelH||r.height)-L.H,-r.top));
+L.c.style.transform="translateY("+top+"px)"}
+addEventListener("scroll",function(){panels.forEach(function(L){if(L.visible)placePanel(L)})},{passive:true});
 if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){
 es.forEach(function(e){panels.forEach(function(L){if(L.el===e.target)L.visible=e.isIntersecting})})});
 panels.forEach(function(L){io.observe(L.el)})}else panels.forEach(function(L){L.visible=true});
@@ -96,16 +111,16 @@ panels.forEach(function(L){ro.observe(L.el)})}
 var overlays=[];
 function raiseKids(el,c){for(var i=0;i<el.children.length;i++){var ch=el.children[i];
 if(ch!==c&&getComputedStyle(ch).position==="static"){ch.style.position="relative";ch.style.zIndex="1"}}}
-function sizeOverlay(L){size(L,innerWidth,innerHeight,innerWidth<640?80:Math.min(170,Math.round(innerWidth*innerHeight/7500)))}
+function sizeOverlay(L){size(L,innerWidth,innerHeight,innerWidth<640?60:Math.min(170,Math.round(innerWidth*innerHeight/7500)))}
 function overlaySnow(el){if(!el||el.__nbSnow)return;el.__nbSnow=1;
 var c=document.createElement("canvas");c.setAttribute("aria-hidden","true");
 c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0";
 el.insertBefore(c,el.firstChild);raiseKids(el,c);
 var L=layer(c,panelColour(el));L.el=el;L.canvas=c;L.visible=false;
-overlays.push(L);layers.push(L);sizeOverlay(L)}
+overlays.push(L);layers.push(L)}
 function overlayState(){overlays.forEach(function(L){var cs=getComputedStyle(L.el);
 var open=cs.display!=="none"&&cs.visibility!=="hidden"&&!L.el.hidden;
-if(open){raiseKids(L.el,L.canvas);if(!L.visible)sizeOverlay(L)}
+if(open){raiseKids(L.el,L.canvas);if(!L.visible||!L.W)sizeOverlay(L)}
 L.visible=open;var col=panelColour(L.el);
 if(col!==L.fixed){L.fixed=col;L.flakes.forEach(function(f){f.target=col})}})}
 document.querySelectorAll(".vf-ov,#aiv,#egp").forEach(overlaySnow);

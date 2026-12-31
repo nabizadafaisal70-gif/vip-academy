@@ -1,11 +1,14 @@
 /* iMe white-background snow, preview parameters, NOT published.
    Fall 4-12 px/s, ~28 flakes mobile / max 45 desktop, gentle sway.
-   Light sections: 65% outlined six-arm snowflake shapes (r2.4-4.2px, grey-blue,
+   Light sections: 65% outlined six-arm snowflake shapes (r2.9-5.0px, grey-blue,
    opacity .45-.7) + 35% tiny dots (r0.7-1.6px) — shaped flakes read as snow.
    Dark/blue sections: white flakes/dots, lerped smoothly
    as a flake crosses sections. Background only, pointer-events none. */
 (function(){"use strict";
 if(Date.now()>new Date("2027-03-01T00:00:00+04:30").getTime())return;
+/* Winter: hide site rising gold dots (.dot) so only snowfall shows;
+   auto-restores 2027-03-01 when this script stops running. */
+var gs=document.createElement("style");gs.textContent=".dot{display:none!important}";document.head.appendChild(gs);
 if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 var host=document.getElementById("fx")||document.body;
 var c=document.createElement("canvas");c.setAttribute("aria-hidden","true");
@@ -16,7 +19,7 @@ var LIGHT=[118,138,163],WHITE=[255,255,255];
 function rnd(a,b){return a+Math.random()*(b-a)}
 function make(any){var shape=Math.random()<0.65;
 return{x:rnd(0,W||innerWidth),y:any?rnd(0,H||innerHeight):rnd(-10,-2),shape:shape,
-r:shape?rnd(2.4,4.2):rnd(0.7,1.6),vy:rnd(4,12),sway:rnd(1.5,4),phase:rnd(0,6.283),
+r:shape?rnd(2.9,5.0):rnd(0.7,1.6),vy:rnd(4,12),sway:rnd(1.5,4),phase:rnd(0,6.283),
 swaySpeed:rnd(0.15,0.4),drift:rnd(-1,1.5),spin:rnd(-0.08,0.08),rot:rnd(0,6.283),
 a:shape?rnd(0.45,0.7):rnd(0.3,0.5),fade:rnd(0.75,1),
 rgb:LIGHT.slice(),target:LIGHT}}

@@ -231,7 +231,9 @@ addEventListener('popstate',function(){
      "@type": "Schedule",
      "repeatFrequency": "P1W"
     }
-   }
+   },
+   "@id": "https://nabizadaacademy.com/#c-islamic",
+   "url": "https://nabizadaacademy.com/#c-islamic"
   },
   {
    "@type": "Course",
@@ -273,7 +275,9 @@ addEventListener('popstate',function(){
      "@type": "Schedule",
      "repeatFrequency": "P1W"
     }
-   }
+   },
+   "@id": "https://nabizadaacademy.com/#c-languages",
+   "url": "https://nabizadaacademy.com/#c-languages"
   },
   {
    "@type": "Course",
@@ -315,7 +319,9 @@ addEventListener('popstate',function(){
      "@type": "Schedule",
      "repeatFrequency": "P1W"
     }
-   }
+   },
+   "@id": "https://nabizadaacademy.com/#c-science",
+   "url": "https://nabizadaacademy.com/#c-science"
   },
   {
    "@type": "Course",
@@ -357,7 +363,9 @@ addEventListener('popstate',function(){
      "@type": "Schedule",
      "repeatFrequency": "P1W"
     }
-   }
+   },
+   "@id": "https://nabizadaacademy.com/#c-computer",
+   "url": "https://nabizadaacademy.com/#c-computer"
   },
   {
    "@type": "Course",
@@ -399,7 +407,9 @@ addEventListener('popstate',function(){
      "@type": "Schedule",
      "repeatFrequency": "P1W"
     }
-   }
+   },
+   "@id": "https://nabizadaacademy.com/#c-design",
+   "url": "https://nabizadaacademy.com/#c-design"
   },
   {
    "@type": "WebSite",
@@ -3671,7 +3681,7 @@ const RV=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 let last='',raf=0;$('crG').addEventListener('click',e=>{const a=e.target.closest('.crg');if(a)last=a.getAttribute('href').slice(3)});if(matchMedia('(hover:hover)').matches)$('crG').addEventListener('pointermove',e=>{const c=e.target.closest('.crc');if(!c||raf)return;const x=e.clientX,y=e.clientY;raf=requestAnimationFrame(()=>{raf=0;const r=c.getBoundingClientRect();c.style.setProperty('--mx',x-r.left+'px');c.style.setProperty('--my',y-r.top+'px')})});
 new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('cr-live',e.isIntersecting))).observe(document.querySelector('.cr-panel'));
 function render(){const l=L(),u=U[l];$('crT').textContent=u.t;$('crS').textContent=u.s;
-$('crG').innerHTML=D.map((c,k)=>'<div class="crc" style="--n:'+k+'"><span class="ic">'+svg(c.i)+'</span><h3>'+c[l][0]+'</h3><p>'+c[l][1]+'</p><a class="crg" href="#c-'+c.id+'">'+u.v+AR+'</a></div>').join('');
+$('crG').innerHTML=D.map((c,k)=>'<div class="crc" id="dept-'+c.id+'" style="--n:'+k+'"><span class="ic">'+svg(c.i)+'</span><h3>'+c[l][0]+'</h3><p>'+c[l][1]+'</p><a class="crg" href="#c-'+c.id+'">'+u.v+AR+'</a></div>').join('');
 document.querySelectorAll('.crc').forEach(e=>RV.observe(e));
 $('crB').lastElementChild.textContent=u.b;view()}
 function view(){const m=(window.__cvH||location.hash).match(/^#c-(\w+)/),c=m&&D.find(x=>x.id===m[1]);if(!c)return;const l=L(),a=c[l][2].split(/[،,]/).map(x=>x.trim()).filter(Boolean);

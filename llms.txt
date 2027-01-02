@@ -14,10 +14,11 @@
 
 ## Departments
 
-- Languages (زبان‌های ملی و بین‌المللی): English, German, Russian, Chinese, Turkish, Arabic — online language classes in Afghanistan and abroad, from beginner to advanced, with placement tests. https://nabizadaacademy.com/#c-languages
-- Islamic Sciences (علوم اسلامی و قرآن‌کریم): Holy Quran, Tajweed, Tafsir, translation, Sarf and Nahw and other Islamic sciences. https://nabizadaacademy.com/#c-islamic
-- Science Subjects (علوم ساینسی): mathematics and school science subjects taught online. https://nabizadaacademy.com/#c-science
-- Computer and Practical Skills (مهارت‌های کاربردی و کمپیوتر): computer skills, programming, web design, graphic design and calligraphy. https://nabizadaacademy.com/#c-computer
+- Languages (زبان‌های ملی و بین‌المللی): English, German, Russian, Chinese, Turkish, Arabic — online language classes in Afghanistan and abroad, from beginner to advanced, with placement tests. https://nabizadaacademy.com/departments/languages/
+- Islamic Sciences (علوم اسلامی و قرآن‌کریم): Holy Quran, Tajweed, Tafsir, translation, Sarf and Nahw and other Islamic sciences. https://nabizadaacademy.com/departments/islamic-sciences/
+- Science Subjects (علوم ساینسی): mathematics and school science subjects taught online. https://nabizadaacademy.com/departments/science/
+- Computer and Practical Skills (مهارت‌های کاربردی و کمپیوتر): computer skills, programming, web design, graphic design and calligraphy. https://nabizadaacademy.com/departments/computer-skills/
+- Graphic, Web and App Design Services (خدمات گرافیک، وب و اپ دیزایننگ): graphic design, web design and app design services and training. https://nabizadaacademy.com/departments/design-services/
 
 ## How classes work
 
